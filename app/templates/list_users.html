@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Utilizatori - FestivalApp{% endblock %}
+
+{% block content %}
+<h2>Utilizatori înregistrați</h2>
+
+{% if users %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nume utilizator</th>
+                <th>Email</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    <a href="{{ url_for('user_routes.edit_user', user_id=user.id) }}">Editează</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Nu există utilizatori înregistrați.</p>
+{% endif %}
+
+{% endblock %}

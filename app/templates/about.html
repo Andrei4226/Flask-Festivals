@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Despre FestivalApp{% endblock %}
+
+{% block content %}
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+    .hero-bg {
+        background: linear-gradient(135deg,#6942d9 0%,#3d0f85 100%);
+        color:#fff;
+    }
+    .info-icon {
+        width:3rem;height:3rem;
+        display:flex;align-items:center;justify-content:center;
+        border-radius:50%;background:#f8f9fa;color:#6942d9;
+        font-size:1.3rem;margin-right:.75rem;flex-shrink:0;
+        box-shadow:0 0.35rem 0.75rem rgba(0,0,0,.12);
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero-bg text-center py-5 mb-5 shadow-lg animate__animated animate__fadeIn">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">FestivalApp</h1>
+        <p class="lead mb-0">
+            Platformă modernă de administrare și analiză pentru festivaluri de muzică.
+        </p>
+    </div>
+</section>
+
+<!-- DESCRIERE GENERALĂ -->
+<div class="container mb-5">
+    <h2 class="mb-4 text-center">Ce este FestivalApp?</h2>
+
+    <p class="fs-5">
+        <span class="info-icon"><i class="bi bi-lightbulb"></i></span>
+        FestivalApp este o aplicație web construită cu <strong>Flask</strong>, <strong>SQLAlchemy</strong> și
+        <strong>Oracle</strong> care simplifică întregul proces de
+        <em>planificare, publicare și monitorizare</em> al unui festival.
+    </p>
+
+    <p class="fs-5">
+        <span class="info-icon"><i class="bi bi-database"></i></span>
+        Datele despre festivaluri, artiști, locații și categorii de bilete sunt stocate într-o bază Oracle,
+        permițând interogări rapide și relații complexe între entități.
+    </p>
+
+    <p class="fs-5">
+        <span class="info-icon"><i class="bi bi-graph-up"></i></span>
+        Modulul de analiză CSV generează statistici descriptive și grafice dinamice cu ajutorul
+        <strong>Pandas</strong>, <strong>Matplotlib</strong>, <strong>Seaborn</strong> și
+        <strong>Plotly</strong>, oferind o perspectivă clară asupra prețurilor și tendințelor.
+    </p>
+
+    <p class="fs-5">
+        <span class="info-icon"><i class="bi bi-shield-lock"></i></span>
+        Funcționalitățile de autentificare și roluri asigură acces securizat: utilizatorii pot cumpăra bilete,
+        iar administratorii pot importa sau edita festivaluri în timp real.
+    </p>
+
+    <p class="fs-5">
+        <span class="info-icon"><i class="bi bi-bootstrap"></i></span>
+        Interfața este stilizată cu <strong>Bootstrap 5</strong> și animații CSS
+        pentru o experiență fluentă și responsivă pe orice dispozitiv.
+    </p>
+</div>
+{% endblock %}

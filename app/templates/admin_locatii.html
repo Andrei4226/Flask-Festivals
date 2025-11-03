@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Locații – FestivalApp{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <h2 class="mb-0">
+            <i class="bi bi-geo-alt-fill me-2"></i>Locații disponibile
+        </h2>
+
+        {% if session.get("is_admin") %}
+            <a href="{{ url_for('routes.adauga_locatie') }}"
+               class="btn btn-success mt-3 mt-md-0">
+                <i class="bi bi-plus-circle me-1"></i> Adaugă locație
+            </a>
+        {% endif %}
+    </div>
+
+    {% if locatii %}
+        <div class="row g-4">
+            {% for locatie in locatii %}
+                <div class="col-sm-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0 position-relative">
+                        <div class="card-body d-flex flex-column">
+                            {% if session.get("is_admin") %}
+                                <form action="{{ url_for('routes.sterge_locatie', locatie_id=locatie.id) }}" method="POST" class="delete-form position-absolute top-0 end-0 p-2">
+                                    <button type="submit" class="btn btn-danger btn-sm delete-btn">
+                                        <i class="bi bi-x-circle"></i>
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <h5 class="card-title fw-semibold text-primary mb-1">
+                                <i class="bi bi-building me-1"></i>{{ locatie.nume }}
+                            </h5>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-pin-map-fill me-1"></i>{{ locatie.oras }}
+                            </p>
+
+                            <p class="mb-4">
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-people me-1"></i>{{ locatie.capacitate }} locuri
+                                </span>
+                            </p>
+
+                            {% if session.get("is_admin") %}
+                                <a href="{{ url_for('routes.edit_locatie', locatie_id=locatie.id) }}" class="btn btn-outline-primary mt-auto w-100">
+                                    <i class="bi bi-pencil-square me-1"></i> Editează
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if session.get("is_admin") %}
+            <!-- Buton de import CSV -->
+            <a href="{{ url_for('routes.importa_locatii') }}" class="btn btn-outline-primary mt-3 mt-md-5">
+                <i class="bi bi-file-earmark-arrow-up me-1"></i> Importă locații din CSV
+            </a>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            Nu există locații salvate momentan.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+<style>
+    .card {
+        position: relative;
+    }
+
+    .delete-btn {
+        display: none;
+    }
+
+    .card:hover .delete-btn {
+        display: inline-block;
+    }
+
+    .delete-form {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+    }
+</style>

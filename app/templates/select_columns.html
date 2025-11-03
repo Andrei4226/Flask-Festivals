@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Select Columns{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Select Columns to Plot</h2>
+        <form action="/plot" method="post" enctype="multipart/form-data" class="mb-3">
+            <div class="form-group">
+                <label for="x_column">X-axis:</label>
+                <select name="x_column" id="x_column" class="form-control">
+                    {% for column in columns %}
+                    <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="y_column">Y-axis:</label>
+                <select name="y_column" id="y_column" class="form-control">
+                    {% for column in columns %}
+                    <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <input type="text" name="file_id" value="{{ file_id }}" hidden>
+            <button type="submit" class="btn btn-primary">Plot</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h2>Advanced Plotting Options</h2>
+        <form action="/show-plot" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="dx_column">X-axis:</label>
+                <select name="x_column" id="dx_column" class="form-control">
+                    {% for column in columns %}
+                    <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="dy_column">Y-axis:</label>
+                <select name="y_column" id="dy_column" class="form-control">
+                    {% for column in columns %}
+                    <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="plot_type">Select Plot Type:</label>
+                <select name="plot_type" id="plot_type" class="form-control">
+                    <option value="scatter">Scatter Plot</option>
+                    <option value="line">Line Plot</option>
+                    <option value="bar">Bar Plot</option>
+                </select>
+            </div>
+            <input type="text" name="file_id" value="{{ file_id }}" hidden>
+            <button type="submit" class="btn btn-secondary">Plot</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

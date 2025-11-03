@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Analiza CSV Festivaluri{% endblock %}
+
+{% block content %}
+<style>
+    table th, table td { text-align:left !important; }
+</style>
+
+<div class="container mt-5">
+    <h1 class="mb-4">📊 Analiza CSV Festivaluri</h1>
+
+    <!-- ========= HEAD / DESCRIBE / INFO / MISSING ========= -->
+    <h3 class="mt-4">🗞 Head:</h3>
+    <div class="table-responsive">{{ head_html|safe }}</div>
+
+    <h3 class="mt-4">📈 Descriere:</h3>
+    <div class="table-responsive">{{ describe_html|safe }}</div>
+
+    <h3 class="mt-4">🧐 Info:</h3>
+    <div class="bg-light border p-3 mb-4" style="white-space:pre-wrap;">
+        {{ info_str|safe }}
+    </div>
+
+    <h3 class="mt-4">🚨 Valori lipsă:</h3>
+    <div class="table-responsive">{{ missing_html|safe }}</div>
+
+    <!-- ============ FORMULAR GRAFIC DINAMIC ============ -->
+    <h3 class="mt-5">🎛️ Grafic dinamic</h3>
+    <form method="POST" class="card p-4 mb-4">
+
+        <div class="row g-3">
+
+            <!-- Coloană -->
+            <div class="col-md-4">
+                <label for="column" class="form-label">Coloană numerică:</label>
+                <select id="column" name="column" class="form-control" required>
+                    {% for c in numeric_columns %}
+                        <option value="{{ c }}"{% if c == selected_column %} selected{% endif %}>
+                            {{ c }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Tip grafic -->
+            <div class="col-md-4">
+                <label for="chart_type" class="form-label">Tip grafic:</label>
+                <select id="chart_type" name="chart_type" class="form-control" required>
+                    <option value="hist"{%   if chart_type=='hist'    %} selected{% endif %}>Histogramă</option>
+                    <option value="scatter"{% if chart_type=='scatter' %} selected{% endif %}>Scatter plot</option>
+                    <option value="box"{%     if chart_type=='box'     %} selected{% endif %}>Box plot</option>
+                </select>
+            </div>
+
+            <!-- Bins -->
+            <div class="col-md-4">
+                <label for="bins" class="form-label">Număr bins (hist):</label>
+                <input  type="number" id="bins" name="bins" min="1"
+                        value="{{ bins or 10 }}" class="form-control">
+            </div>
+        </div>
+
+        <button class="btn btn-primary mt-3">
+            <i class="bi bi-bar-chart-fill"></i> Generează grafic
+        </button>
+    </form>
+
+    {% if plot_url %}
+        <div class="text-center mb-5">
+            <img src="{{ plot_url }}" alt="Grafic dinamic"
+                 class="img-fluid rounded border shadow">
+        </div>
+    {% endif %}
+
+    <!-- ============ FORMULAR TABEL MULTI-COLOANE ============ -->
+    <form method="POST" class="card p-3 mb-4">
+        <label class="form-label">
+            <i class="bi bi-search"></i> Selectează coloane pentru tabel:
+        </label>
+        <select name="columns" multiple size="6" class="form-control">
+            {% for col in columns if 'pret' in col %}
+                <option value="{{ col }}"{% if col in selected_columns %} selected{% endif %}>
+                    {{ col }}
+                </option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-primary mt-2">
+            <i class="bi bi-arrow-repeat"></i> Analizează
+        </button>
+    </form>
+
+    {% if chart_data %}
+        <h3 class="mt-4">📊 Grafic bar multi-coloane:</h3>
+        <canvas id="myChart" height="150"></canvas>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx,{
+            type:'bar',
+            data:{
+                labels: {{ chart_data.labels|tojson }},
+                datasets:[
+                    {% for d in chart_data.datasets %}
+                    { label:'{{ d.label }}',
+                      data: {{ d.data|tojson }},
+                      backgroundColor:'{{ d.color }}' }{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            },
+            options:{
+                responsive:true,
+                scales:{
+                    y:{ beginAtZero:true,title:{display:true,text:'Preț (RON)'} },
+                    x:{ title:{display:true,text:'Festivaluri'} }
+                }
+            }
+        });
+        </script>
+    {% endif %}
+
+    {% if selected_html %}
+        <h3 class="mt-4">📌 Coloane selectate (tabel):</h3>
+        <div class="table-responsive">{{ selected_html|safe }}</div>
+    {% endif %}
+
+    <a href="{{ url_for('routes.lista_festivaluri_admin') }}"
+       class="btn btn-secondary mt-3">⏪ Înapoi la Festivaluri</a>
+</div>
+{% endblock %}

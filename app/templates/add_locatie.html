@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Adaugă locație – FestivalApp{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 600px;">
+
+    <h2 class="mb-4 text-primary"><i class="bi bi-geo-alt-fill me-1"></i>Adaugă o locație</h2>
+
+    <form method="POST" class="card shadow-sm p-4 border-0">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.nume.label(class="form-label fw-semibold") }}
+            {{ form.nume(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.oras.label(class="form-label fw-semibold") }}
+            {{ form.oras(class="form-control") }}
+        </div>
+
+        <div class="mb-4">
+            {{ form.capacitate.label(class="form-label fw-semibold") }}
+            {{ form.capacitate(class="form-control", placeholder="Număr maxim persoane") }}
+        </div>
+
+        <div class="text-end">
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Importă Festivaluri{% endblock %}
+{% block content %}
+<h2>Importă Festivaluri din CSV</h2>
+
+<!-- Afișare mesaje flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for category, message in messages %}
+        <li class="flash {{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+    <p><input type="file" name="file" accept=".csv" required></p>
+    <p><input type="submit" value="Importă"></p>
+</form>
+{% endblock %}

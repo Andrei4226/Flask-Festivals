@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Adaugă festival{% endblock %}
+{% block content %}
+<h2>Adaugă Festival</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <p>{{ form.nume.label }}<br>{{ form.nume() }}</p>
+    <p>{{ form.data_inceput.label }}<br>{{ form.data_inceput() }}</p>
+    <p>{{ form.data_sfarsit.label }}<br>{{ form.data_sfarsit() }}</p>
+
+    <p>{{ form.locatie.label }}<br>{{ form.locatie() }}</p>
+    <p>{{ form.artisti.label }}<br>{{ form.artisti(multiple=True) }}</p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

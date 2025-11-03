@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Importă Festivaluri{% endblock %}
+{% block content %}
+<h2>Importă Festivaluri din CSV</h2>
+<form method="POST" enctype="multipart/form-data">
+    <p><input type="file" name="file" accept=".csv" required></p>
+    <p><input type="submit" value="Importă"></p>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Finalizare comandă</h2>
+
+<form method="POST">
+
+    {% for idx in range(form_data|length) %}
+        {% set bilet = form_data[idx] %}
+        {% set festival = Festival.query.get(bilet.festival_id) %}
+        {% set locatie = Locatie.query.get(bilet.locatie_id) %}
+
+        <div class="card p-3 my-3 shadow">
+            <h4>Bilet {{ idx + 1 }}</h4>
+
+            <p><strong>Festival:</strong> {{ festival.nume }} ({{ festival.data_inceput }} - {{ festival.data_sfarsit }})</p>
+            <p><strong>Locație:</strong> {{ locatie.nume }} - {{ locatie.oras }}</p>
+
+            <label for="nume_{{ idx }}">Nume:</label>
+            <input type="text" name="nume_{{ idx }}" class="form-control" required><br>
+
+            <label for="prenume_{{ idx }}">Prenume:</label>
+            <input type="text" name="prenume_{{ idx }}" class="form-control" required>
+        </div>
+    {% endfor %}
+
+    <button type="submit" name="submitted" value="true" class="btn btn-success">Cumpără biletele</button>
+</form>
+{% endblock %}

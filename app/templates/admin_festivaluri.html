@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Festivaluri – Admin{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <div class="container my-5">
+
+        <!------ HEADER + CTA -------------------->
+        <div class="d-flex justify-content-between flex-wrap align-items-center mb-4">
+            <h2 class="fw-bold mb-3 mb-md-0">
+                <i class="bi bi-calendar-event-fill me-2"></i>Administrare festivaluri
+            </h2>
+
+            {% if session.get("is_admin") %}
+                <a href="{{ url_for('routes.adauga_festival') }}"
+                   class="btn btn-success shadow-sm animate__animated animate__pulse animate__faster">
+                    <i class="bi bi-plus-circle me-1"></i> Adaugă festival
+                </a>
+
+            {% endif %}
+        </div>
+
+        <!------ CARD GRID ---------------------->
+        {% if festivaluri %}
+            <div class="row g-4">
+                {% for fest in festivaluri %}
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm animate__animated animate__fadeInUp">
+                            <div class="card-body d-flex flex-column position-relative">
+                                {% if session.get("is_admin") %}
+
+                                    <form action="{{ url_for('routes.sterge_festival', festival_id=fest.id) }}"
+                                          method="POST" class="position-absolute top-0 end-0 p-2">
+                                        <button type="submit" class="btn btn-danger btn-sm" style="display: none;"
+                                                id="delete-btn-{{ fest.id }}">
+                                            <i class="bi bi-x-circle"></i>
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                                <!-- Nume + date -->
+                                <h5 class="fw-semibold text-primary">
+                                    <i class="bi bi-easel-fill me-1"></i>{{ fest.nume }}
+                                </h5>
+                                <p class="small text-muted mb-3">
+                                    <i class="bi bi-clock me-1"></i>
+                                    {{ fest.data_inceput }} – {{ fest.data_sfarsit }}
+                                </p>
+
+                                <!-- Categorii bilete -->
+                                {% if fest.categorii_bilete %}
+                                    <p class="mb-2 fw-semibold">Categorii bilete:</p>
+                                    <ul class="list-unstyled small flex-grow-1">
+                                        {% for cat in fest.categorii_bilete %}
+                                            <li class="d-flex justify-content-between">
+                                                <span>{{ cat.nume }}</span>
+                                                <span class="badge bg-secondary">{{ cat.pret }} RON</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <div class="alert alert-light border small">
+                                        <em>Nu există categorii pentru acest festival.</em>
+                                    </div>
+                                {% endif %}
+
+                                {% if session.get("is_admin") %}
+                                    <a href="{{ url_for('routes.editare_festival', festival_id=fest.id) }}"
+                                       class="btn btn-outline-primary mt-auto w-100">
+                                        <i class="bi bi-pencil-square me-1"></i> Editează
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center">
+                Nu există festivaluri salvate.
+            </div>
+        {% endif %}
+
+        <!------ FOOTER CTA BUTTONS ------------>
+        <div class="d-flex flex-wrap gap-2 mt-5">
+            <a href="{{ url_for('routes.importa_festivaluri') }}"
+               class="btn btn-outline-dark">
+                <i class="bi bi-file-earmark-arrow-up me-1"></i> Importă festivaluri din CSV
+            </a>
+
+            <a href="{{ url_for('routes.analiza_festivaluri') }}"
+               class="btn btn-outline-primary">
+                <i class="bi bi-bar-chart-line me-1"></i> 📊 Detalii Festivaluri
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            const deleteBtn = card.querySelector('button');
+            card.addEventListener('mouseenter', () => {
+                deleteBtn.style.display = 'inline-block';
+            });
+            card.addEventListener('mouseleave', () => {
+                deleteBtn.style.display = 'none';
+            });
+        });
+    </script>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Adaugă Artist{% endblock %}
+{% block content %}
+<h2>Adaugă artist</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.nume.label }}<br>{{ form.nume() }}</p>
+    <p>{{ form.gen_muzical.label }}<br>{{ form.gen_muzical() }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

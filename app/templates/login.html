@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Autentificare - FestivalApp{% endblock %}
+
+{% block content %}
+<h2>Autentificare</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.username.label }}<br>
+        {{ form.username(class="form-control") }}
+    </p>
+
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(class="form-control") }}
+    </p>
+
+    <p>{{ form.submit(class="btn btn-primary") }}</p>
+</form>
+
+<p>Nu ai cont? <a href="{{ url_for('user_routes.register') }}">Înregistrează-te aici</a>.</p>
+{% endblock %}

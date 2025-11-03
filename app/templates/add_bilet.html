@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Cumpără Bilet{% endblock %}
+{% block content %}
+<h2>Cumpără Bilet</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.nume_client.label }}<br>{{ form.nume_client(size=30) }}</p>
+    <p>{{ form.prenume_client.label }}<br>{{ form.prenume_client(size=30) }}</p>
+
+    <p>{{ form.festival_id.label }}<br>{{ form.festival_id(id='festival_id') }}</p>
+    <p>{{ form.locatie_id.label }}<br>{{ form.locatie_id() }}</p>
+    <p>{{ form.categorie_id.label }}<br>{{ form.categorie_id(id='categorie_id') }}</p>
+
+    <p><strong>Preț:</strong> <span id="pret_categorie">-</span></p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+
+<script>
+
+function updateLocatii(festivalId) {
+    fetch(`/get-locatii/${festivalId}`)
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('locatie_id');
+
+            data.forEach(l => {
+                const option = document.createElement('option');
+                option.value = l.id;
+                option.textContent = `${l.nume} - ${l.oras}`;
+                select.appendChild(option);
+            });
+        });
+}
+
+document.getElementById('festival_id').addEventListener('change', function() {
+    updateLocatii(this.value);
+});
+
+document.getElementById('categorie_id').addEventListener('change', function() {
+    const selected = this.options[this.selectedIndex];
+    document.getElementById('pret_categorie').innerText = `${selected.dataset.pret} RON`;
+});
+
+function updateCategorii(festivalId) {
+    fetch(`/get-categorii/${festivalId}`)
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById('categorie_id');
+            const pretBox = document.getElementById('pret_categorie');
+            select.innerHTML = '';
+            data.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.nume} - ${c.pret} RON`;
+                option.dataset.pret = c.pret;
+                select.appendChild(option);
+            });
+            if (data.length > 0) {
+                pretBox.innerText = `${data[0].pret} RON`;
+            } else {
+                pretBox.innerText = '-';
+            }
+        });
+}
+
+document.getElementById('festival_id').addEventListener('change', function() {
+    updateCategorii(this.value);
+});
+
+document.getElementById('categorie_id').addEventListener('change', function() {
+    const selected = this.options[this.selectedIndex];
+    document.getElementById('pret_categorie').innerText = `${selected.dataset.pret} RON`;
+});
+
+
+</script>
+{% endblock %}

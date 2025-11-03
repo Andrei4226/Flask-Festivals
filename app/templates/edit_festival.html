@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Editare Festival{% endblock %}
+
+{% block content %}
+<h2>Editare festival: {{ festival.nume }}</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.nume.label }}<br>
+        {{ form.nume() }}<br>
+        {% for error in form.nume.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.data_inceput.label }}<br>
+        {{ form.data_inceput() }}<br>
+        {% for error in form.data_inceput.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.data_sfarsit.label }}<br>
+        {{ form.data_sfarsit() }}<br>
+        {% for error in form.data_sfarsit.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    {{ form.submit(value='Salvează modificările') }}
+</form>
+
+<a href="{{ url_for('routes.lista_festivaluri_admin') }}">Înapoi la listă</a>
+{% endblock %}

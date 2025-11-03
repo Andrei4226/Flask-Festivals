@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Editare Locație{% endblock %}
+{% block content %}
+<h2>Editare locație: {{ locatie.nume }}</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.nume.label }}<br>{{ form.nume() }}</p>
+    <p>{{ form.oras.label }}<br>{{ form.oras() }}</p>
+    <p>{{ form.capacitate.label }}<br>{{ form.capacitate() }}</p>
+    <p>{{ form.submit(value='Salvează modificările') }}</p>
+</form>
+<a href="{{ url_for('routes.lista_locatii') }}">Înapoi la listă</a>
+{% endblock %}

@@ -1,0 +1,5 @@
+<div class="festival-card">
+    <h3>{{ festival.nume }}</h3>
+    <p><strong>Perioadă:</strong> {{ festival.data_inceput }} - {{ festival.data_sfarsit }}</p>
+    <a href="{{ url_for('routes.detalii_festival', festival_id=festival.id) }}" class="btn">Detalii</a>
+</div>

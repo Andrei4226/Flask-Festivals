@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Coșul meu - FestivalApp{% endblock %}
+
+{% block content %}
+<h2>Coșul tău</h2>
+
+{% if items %}
+    <table>
+        <thead>
+            <tr>
+                <th>Festival</th>
+                <th>Locație</th>
+                <th>Cantitate</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.festival.nume }}<br><small>{{ item.festival.data_inceput }} - {{ item.festival.data_sfarsit }}</small></td>
+                <td>{{ item.locatie.nume }} - {{ item.locatie.oras }}</td>
+                <td>{{ item.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('routes.homepage') }}" class="button">Continuă cumpărăturile</a>
+        <a href="{{ url_for('user_routes.checkout') }}" class="button">Mergi la checkout</a>
+    </div>
+{% else %}
+    <p>Coșul tău este gol.</p>
+    <a href="{{ url_for('routes.homepage') }}">Înapoi la festivaluri</a>
+{% endif %}
+{% endblock %}

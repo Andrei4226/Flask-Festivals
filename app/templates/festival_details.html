@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ festival.nume }} - Detalii{% endblock %}
+
+{% block content %}
+<h2>{{ festival.nume }}</h2>
+<p><strong>Perioadă:</strong> {{ festival.data_inceput }} - {{ festival.data_sfarsit }}</p>
+
+<h3>Locații:</h3>
+<ul>
+    {% for locatie in festival.locatii %}
+        <li>{{ locatie.nume }} - {{ locatie.oras }} (Capacitate: {{ locatie.capacitate }})</li>
+    {% endfor %}
+</ul>
+
+<h3>Artiști:</h3>
+<ul>
+    {% for artist in festival.artisti %}
+        <li>{{ artist.nume }} ({{ artist.gen_muzical }})</li>
+    {% endfor %}
+</ul>
+
+<form action="{{ url_for('routes.add_to_cart_route', festival_id=festival.id, locatie_id=festival.locatii[0].id) }}" method="post">
+    <label for="quantity">Cantitate:</label>
+    <input type="number" name="quantity" min="1" value="1" required>
+    <button type="submit">Adaugă în coș</button>
+</form>
+{% endblock %}
